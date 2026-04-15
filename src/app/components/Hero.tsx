@@ -6,11 +6,15 @@ interface HeroProps {
   onReserveClick: () => void;
 }
 
-const images = [
+const heroSlides = [
   {
     desktop: "assets/hero/476292691_122161251044345048_3046462485957074307_n.jpg",
     mobile: "assets/hero/costa-blamca(mobile)png.png",
   },
+  {
+    desktop: "assets/hero/471715139_17875975521233859_576955768373696382_n.jpg",
+    mobile: "assets/hero/img2-(mobile).png",
+  }
 ];
 
 export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
@@ -21,8 +25,8 @@ export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
     setLoaded(true);
 
     const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 5000);
+      setIndex((prev) => (prev + 1) % heroSlides.length);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, []);
@@ -34,13 +38,13 @@ export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
 
       {/* Background Carousel */}
       <div className="absolute inset-0">
-        {images.map((img, i) => (
+        {heroSlides.map((slide, i) => (
           <div key={i} className="absolute inset-0">
             {/* Desktop Background */}
             <div
               className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
               style={{
-                backgroundImage: `url('${img.desktop}')`,
+                backgroundImage: `url('${slide.desktop}')`,
                 opacity: i === index ? 1 : 0,
                 transform: i === index ? "scale(1)" : "scale(1.03)",
                 transition: "opacity 1.2s ease, transform 6s ease",
@@ -50,7 +54,7 @@ export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
             <div
               className="absolute inset-0 bg-cover bg-[position:center_15%] bg-no-repeat block md:hidden"
               style={{
-                backgroundImage: `url('${img.mobile}')`,
+                backgroundImage: `url('${slide.mobile}')`,
                 opacity: i === index ? 1 : 0,
                 transform: i === index ? "scale(1)" : "scale(1.03)",
                 transition: "opacity 1.2s ease, transform 6s ease",
