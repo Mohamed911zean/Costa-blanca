@@ -8,12 +8,12 @@ interface HeroProps {
 
 const heroSlides = [
   {
-    desktop: "assets/hero/476292691_122161251044345048_3046462485957074307_n.jpg",
-    mobile: "assets/hero/costa-blamca(mobile)png.png",
+    desktop: "/assets/hero/476292691_122161251044345048_3046462485957074307_n.jpg",
+    mobile: "/assets/hero/costa-blamca(mobile)png.png",
   },
   {
-    desktop: "assets/hero/471715139_17875975521233859_576955768373696382_n.jpg",
-    mobile: "assets/hero/img2-(mobile).png",
+    desktop: "/assets/hero/471715139_17875975521233859_576955768373696382_n.jpg",
+    mobile: "/assets/hero/img2-(mobile).png",
   }
 ];
 
