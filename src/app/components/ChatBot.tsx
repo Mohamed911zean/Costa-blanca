@@ -8,13 +8,13 @@ interface Message {
 }
 
 const faqResponses: Record<string, string> = {
-  hours: "We're open daily from 11:00 AM to 12:00 AM at both our Zamalek and Arkan Plaza locations.",
+  hours: "We're open daily from 11:00 AM to 12:00 AM at our Sheikh Zayed location.",
   prices: "Our menu ranges from 65 EGP for drinks to 385 EGP for premium grills. Most mains are between 145–285 EGP.",
-  reservation: "You can make a reservation right here on this page! Scroll down to the 'Reserve Your Table' section and choose your table from our floor plan.",
-  location: "We have two locations: Zamalek (26 Shagaret El Dor St) and Arkan Plaza (Sheikh Zayed, Giza). Both offer the same warm dining experience.",
+  reservation: "You can make a reservation right here on this page! Scroll down to the 'Reserve Your Table' section.",
+  location: "We are located in Sheikh Zayed, Giza. We look forward to offering you a warm dining experience.",
   menu: "We serve Mediterranean cuisine — fresh seafood, premium grills, pasta, salads, and handcrafted drinks. You can also download our full menu PDF from the menu section!",
   delivery: "Yes! Add items to your cart from the menu section and place your order directly.",
-  parking: "Both branches have convenient parking. Arkan Plaza has a large covered car park.",
+  parking: "Our location has convenient parking available for all guests.",
 };
 
 export function ChatBot() {
@@ -54,7 +54,7 @@ export function ChatBot() {
       response = faqResponses.prices;
     } else if (lower.includes("reserv") || lower.includes("book") || lower.includes("table")) {
       response = faqResponses.reservation;
-    } else if (lower.includes("location") || lower.includes("address") || lower.includes("where") || lower.includes("zamalek") || lower.includes("arkan")) {
+    } else if (lower.includes("location") || lower.includes("address") || lower.includes("where") || lower.includes("zayed") || lower.includes("october")) {
       response = faqResponses.location;
     } else if (lower.includes("menu") || lower.includes("food") || lower.includes("dish") || lower.includes("eat")) {
       response = faqResponses.menu;
@@ -106,12 +106,11 @@ export function ChatBot() {
       {/* Chat Window */}
       {isOpen && (
         <div
-          className="fixed bottom-6 right-6 w-[340px] sm:w-[380px] rounded-2xl z-50 flex flex-col overflow-hidden"
+          className="fixed bottom-0 sm:bottom-6 right-0 sm:right-6 left-0 sm:left-auto w-full sm:w-[380px] h-[85dvh] sm:h-[480px] rounded-t-2xl sm:rounded-2xl z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-4 duration-300 shadow-2xl"
           style={{
-            height: "480px",
             background: "var(--cb-sea-mid)",
             border: "1px solid var(--cb-border-subtle)",
-            boxShadow: "0 16px 56px rgba(0,0,0,0.5)",
+            boxShadow: "0 -10px 50px rgba(0,0,0,0.6)",
           }}
         >
           {/* Header */}

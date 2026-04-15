@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { Star, ExternalLink, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, ExternalLink, MapPin } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay, A11y } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
 
 /* ================================================================
    GOOGLE MAPS REVIEWS — Mock data ready for real integration
@@ -111,21 +116,34 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 
   return (
     <div
-      className="flex flex-col h-full rounded-2xl p-6 transition-all duration-200"
+      className="flex flex-col h-full rounded-2xl p-6 md:p-8 transition-all duration-300 relative group"
       style={{
-        background: "var(--cb-sea-light)",
-        border: "1px solid var(--cb-border-subtle)",
-        boxShadow: "var(--shadow-card)",
+        background: "rgba(255, 255, 255, 0.02)",
+        backdropFilter: "blur(12px)",
+        border: "1px solid rgba(255, 255, 255, 0.05)",
+        boxShadow: "0 10px 40px -10px rgba(0,0,0,0.3)",
+        transform: "translateZ(0)", // GPU acceleration for glass
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-border)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-sand)";
+        (e.currentTarget as HTMLDivElement).style.transform = "translateY(-6px)";
+        (e.currentTarget as HTMLDivElement).style.background = "rgba(255, 255, 255, 0.035)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-border-subtle)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255, 255, 255, 0.05)";
+        (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
+        (e.currentTarget as HTMLDivElement).style.background = "rgba(255, 255, 255, 0.02)";
       }}
     >
+      {/* Decorative Quote Mark */}
+      <div 
+        className="absolute top-4 right-6 text-6xl font-serif text-white/5 opacity-50 group-hover:text-[var(--cb-sand)] group-hover:opacity-10 transition-colors duration-300 pointer-events-none"
+        style={{ fontFamily: 'Georgia, serif' }}
+      >
+        "
+      </div>
       {/* Google Maps logo + rating */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4 ">
         <div className="flex items-center gap-2">
           {/* Google G icon */}
           <div
@@ -254,13 +272,6 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 }
 
 export function Testimonials() {
-  const [startIdx, setStartIdx] = useState(0);
-  const visibleCount = 3; // Show 3 at a time on desktop
-
-  const prev = () =>
-    setStartIdx((i) => Math.max(0, i - 1));
-  const next = () =>
-    setStartIdx((i) => Math.min(googleReviews.length - 1, i + 1));
 
   // Calculate overall rating
   const avgRating = (
@@ -285,103 +296,98 @@ export function Testimonials() {
 
           {/* Aggregate rating */}
           <div
-            className="inline-flex items-center gap-4 px-6 py-3 rounded-2xl mx-auto mt-2"
+            className="flex flex-wrap justify-center items-center gap-x-4 sm:gap-x-5 gap-y-3 px-5 py-3.5 sm:py-3 rounded-2xl mx-auto mt-2 max-w-[90vw] sm:max-w-max"
             style={{
-              background: "var(--cb-sea-light)",
-              border: "1px solid var(--cb-border-subtle)",
+              background: "rgba(255, 255, 255, 0.02)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(255, 255, 255, 0.05)",
+              boxShadow: "0 10px 30px -10px rgba(0,0,0,0.2)",
             }}
           >
-            <div>
-              <p style={{ fontFamily: "var(--font-heading)", fontSize: "2.2rem", fontWeight: 700, color: "var(--cb-sand)", lineHeight: 1 }}>
-                {avgRating}
-              </p>
-              <p style={{ fontSize: "0.65rem", color: "var(--cb-ivory-subtle)", textTransform: "uppercase", letterSpacing: "0.12em" }}>
-                Overall
-              </p>
-            </div>
-            <div style={{ width: "1px", height: "40px", background: "var(--cb-border-subtle)" }} />
-            <div>
-              <div className="flex items-center gap-1 mb-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={15} fill="var(--cb-sand)" style={{ color: "var(--cb-sand)" }} />
-                ))}
+            <div className="flex items-center gap-4">
+              <div className="text-center sm:text-left">
+                <p 
+                  className="text-[2rem] sm:text-[2.2rem] font-bold leading-none"
+                  style={{ fontFamily: "var(--font-heading)", color: "var(--cb-sand)" }}
+                >
+                  {avgRating}
+                </p>
+                <p style={{ fontSize: "0.6rem", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", letterSpacing: "0.12em", marginTop: "2px" }}>
+                  Overall
+                </p>
               </div>
-              <p style={{ fontSize: "0.7rem", color: "var(--cb-ivory-subtle)" }}>
-                Based on {googleReviews.length} Google reviews
-              </p>
+
+              <div style={{ width: "1px", height: "35px", background: "rgba(255,255,255,0.1)" }} />
+
+              <div className="flex flex-col items-center sm:items-start">
+                <div className="flex items-center gap-0.5 mb-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={14} fill="var(--cb-sand)" style={{ color: "var(--cb-sand)" }} />
+                  ))}
+                </div>
+                <p className="whitespace-nowrap" style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.6)" }}>
+                  Based on {googleReviews.length} reviews
+                </p>
+              </div>
             </div>
-            <div style={{ width: "1px", height: "40px", background: "var(--cb-border-subtle)" }} />
-            <div className="flex items-center gap-2">
-              <svg viewBox="0 0 24 24" width="20" height="20">
+
+            <div className="hidden sm:block" style={{ width: "1px", height: "35px", background: "rgba(255,255,255,0.1)" }} />
+
+            <div className="flex items-center justify-center gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t border-white/5 sm:border-t-0">
+              <svg viewBox="0 0 24 24" width="18" height="18">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
               </svg>
-              <span style={{ fontSize: "0.75rem", color: "var(--cb-ivory-dim)", fontWeight: 500 }}>Google Maps</span>
+              <span className="whitespace-nowrap" style={{ fontSize: "0.75rem", color: "var(--cb-ivory)", fontWeight: 500, letterSpacing: "0.02em" }}>
+                Google Maps
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Desktop: 3-column grid */}
-        <div className="hidden lg:grid grid-cols-3 gap-6 mb-8">
-          {googleReviews.map((review) => (
-            <ReviewCard key={review.id} review={review} />
-          ))}
-        </div>
-
-        {/* Mobile: carousel */}
-        <div className="lg:hidden">
-          <div className="overflow-hidden">
-            <ReviewCard review={googleReviews[startIdx]} />
-          </div>
-          <div className="flex items-center justify-center gap-4 mt-6">
-            <button
-              onClick={prev}
-              disabled={startIdx === 0}
-              className="p-3 rounded-full transition-colors duration-200"
-              style={{
-                background: startIdx === 0 ? "rgba(247,243,238,0.04)" : "rgba(247,243,238,0.08)",
-                border: "1px solid var(--cb-border-subtle)",
-                color: startIdx === 0 ? "var(--cb-ivory-subtle)" : "var(--cb-ivory)",
-                cursor: startIdx === 0 ? "not-allowed" : "pointer",
-              }}
-              aria-label="Previous review"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <div className="flex gap-2">
-              {googleReviews.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setStartIdx(i)}
-                  className="rounded-full transition-all duration-200"
-                  style={{
-                    width: i === startIdx ? "24px" : "8px",
-                    height: "8px",
-                    background: i === startIdx ? "var(--cb-sand)" : "rgba(247,243,238,0.2)",
-                    border: "none",
-                    cursor: "pointer",
-                  }}
-                  aria-label={`Go to review ${i + 1}`}
-                />
-              ))}
-            </div>
-            <button
-              onClick={next}
-              disabled={startIdx === googleReviews.length - 1}
-              className="p-3 rounded-full transition-colors duration-200"
-              style={{
-                background: startIdx === googleReviews.length - 1 ? "rgba(247,243,238,0.04)" : "rgba(247,243,238,0.08)",
-                border: "1px solid var(--cb-border-subtle)",
-                color: startIdx === googleReviews.length - 1 ? "var(--cb-ivory-subtle)" : "var(--cb-ivory)",
-                cursor: startIdx === googleReviews.length - 1 ? "not-allowed" : "pointer",
-              }}
-              aria-label="Next review"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+        {/* Unified Responsive Carousel */}
+        <div className="w-full relative px-1 md:px-0 mt-8 md:mt-12">
+          <style dangerouslySetInnerHTML={{__html: `
+            .testimonials-swiper {
+              padding-bottom: 4rem !important;
+              padding-top: 1rem !important;
+            }
+            .swiper-pagination-bullet {
+              background: rgba(255,255,255,0.2) !important;
+              opacity: 1 !important;
+              width: 8px !important;
+              height: 8px !important;
+              transition: all 0.3s ease !important;
+            }
+            .swiper-pagination-bullet-active {
+              background: var(--cb-sand) !important;
+              width: 24px !important;
+              border-radius: 8px !important;
+              box-shadow: 0 0 10px rgba(255,200,100,0.4);
+            }
+          `}} />
+          <Swiper
+            modules={[Pagination, Autoplay, A11y]}
+            spaceBetween={16}
+            slidesPerView={1}
+            breakpoints={{
+              640: { slidesPerView: 1.2, spaceBetween: 20 },
+              800: { slidesPerView: 2, spaceBetween: 24 },
+              1100: { slidesPerView: 3, spaceBetween: 24 }
+            }}
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 4500, disableOnInteraction: true }}
+            grabCursor={true}
+            className="testimonials-swiper h-auto"
+          >
+            {googleReviews.map((review) => (
+              <SwiperSlide key={review.id} className="h-auto">
+                <ReviewCard review={review} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
 
         {/* Link to Google Maps page */}

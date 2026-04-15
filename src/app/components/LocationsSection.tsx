@@ -21,30 +21,14 @@ interface Location {
 const locations: Location[] = [
   {
     id: "1",
-    name: "Zamalek",
-    address: "26 Shagaret El Dor St, Zamalek, Cairo, Egypt",
-    phone: "+20 2 2735 8900",
-    email: "zamalek@costablanca.eg",
-    hours: "Daily: 11:00 AM – 12:00 AM",
-    // TODO: Replace with actual embed URL from Google Maps
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.5!2d31.2217!3d30.0626!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zWmFtYWxlaw!5e0!3m2!1sen!2seg!4v1",
-    // TODO: Replace with actual Google Maps link
-    googleMapsLink: "https://maps.google.com/?q=Zamalek+Cairo",
-  },
-  {
-    id: "2",
-    name: "Arkan Plaza",
-    address: "Arkan Plaza, Sheikh Zayed, Giza, Egypt",
+    name: "Sheikh Zayed",
+    address: "Sheikh Zayed City, Giza Governorate, Egypt",
     phone: "+20 2 3854 7100",
-    email: "arkan@costablanca.eg",
+    email: "info@costablanca.eg",
     hours: "Daily: 11:00 AM – 12:00 AM",
-    // TODO: Replace with actual embed URL
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.5!2d30.97!3d30.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zQXJrYW4!5e0!3m2!1sen!2seg!4v2",
-    // TODO: Replace with actual Google Maps link
-    googleMapsLink: "https://maps.google.com/?q=Arkan+Plaza+Sheikh+Zayed",
-  },
+    mapEmbedUrl: "https://maps.google.com/maps?width=100%25&height=600&hl=en&q=30.0347618,31.0298176+(Costa%20Blanca)&t=&z=15&ie=UTF8&iwloc=B&output=embed",
+    googleMapsLink: "https://www.google.com/maps/place/Costa+Blanca/@30.0347664,31.0323925,17z/data=!3m1!4b1!4m6!3m5!1s0x14585b08a90cc11f:0x9e330d0995d74c0d!8m2!3d30.0347618!4d31.0298176",
+  }
 ];
 
 export function LocationsSection() {
@@ -61,14 +45,14 @@ export function LocationsSection() {
             <span className="cb-label">Find Us</span>
           </div>
           <h2 className="cb-section-title mb-4">
-            Two Locations, <em>One Experience</em>
+            Our <em>Location</em>
           </h2>
           <p style={{ color: "var(--cb-ivory-dim)", maxWidth: "480px", margin: "0 auto" }}>
-            Visit Costa Blanca at either of our Cairo locations — both offering the same warm hospitality.
+            Visit Costa Blanca in Sheikh Zayed and experience the Mediterranean's finest culinary traditions, right here in Egypt.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 max-w-4xl mx-auto">
           {locations.map((loc) => (
             <div
               key={loc.id}

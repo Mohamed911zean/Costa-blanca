@@ -138,7 +138,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Branches */}
+          {/* Branch */}
           <div>
             <h4
               style={{
@@ -151,49 +151,36 @@ export function Footer() {
                 fontWeight: 600,
               }}
             >
-              Our Branches
+              Our Location
             </h4>
             <div className="space-y-4">
-              {[
-                {
-                  name: "Zamalek",
-                  address: "26 Shagaret El Dor St",
-                  phone: "+20 2 2735 8900",
-                },
-                {
-                  name: "Arkan Plaza",
-                  address: "Sheikh Zayed, Giza",
-                  phone: "+20 2 3854 7100",
-                },
-              ].map((branch) => (
-                <div key={branch.name}>
-                  <p
-                    style={{
-                      fontSize: "var(--text-sm)",
-                      fontWeight: 600,
-                      color: "var(--cb-ivory)",
-                      marginBottom: "4px",
-                    }}
-                  >
-                    {branch.name}
-                  </p>
-                  <div className="flex items-start gap-2 mb-1">
-                    <MapPin size={12} className="flex-shrink-0 mt-0.5" style={{ color: "var(--cb-sand)" }} />
-                    <p style={{ fontSize: "0.8rem", color: "var(--cb-ivory-dim)" }}>{branch.address}</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Phone size={12} className="flex-shrink-0" style={{ color: "var(--cb-sand)" }} />
-                    <a
-                      href={`tel:${branch.phone}`}
-                      style={{ fontSize: "0.8rem", color: "var(--cb-ivory-dim)", transition: "color 0.2s" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cb-sand)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--cb-ivory-dim)")}
-                    >
-                      {branch.phone}
-                    </a>
-                  </div>
+              <div>
+                <p
+                  style={{
+                    fontSize: "var(--text-sm)",
+                    fontWeight: 600,
+                    color: "var(--cb-ivory)",
+                    marginBottom: "4px",
+                  }}
+                >
+                  Sheikh Zayed
+                </p>
+                <div className="flex items-start gap-2 mb-1">
+                  <MapPin size={12} className="flex-shrink-0 mt-0.5" style={{ color: "var(--cb-sand)" }} />
+                  <p style={{ fontSize: "0.8rem", color: "var(--cb-ivory-dim)" }}>Sheikh Zayed City, Giza</p>
                 </div>
-              ))}
+                <div className="flex items-center gap-2">
+                  <Phone size={12} className="flex-shrink-0" style={{ color: "var(--cb-sand)" }} />
+                  <a
+                    href="tel:+20238547100"
+                    style={{ fontSize: "0.8rem", color: "var(--cb-ivory-dim)", transition: "color 0.2s" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--cb-sand)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "var(--cb-ivory-dim)")}
+                  >
+                    +20 2 3854 7100
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
