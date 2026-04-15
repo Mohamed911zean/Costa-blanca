@@ -7,10 +7,10 @@ interface HeroProps {
 }
 
 const images = [
-  "assets/hero/476292691_122161251044345048_3046462485957074307_n.jpg",
-  "assets/hero/464213399_17866730748233859_1130293316807442558_n.jpg",
-  "assets/hero/470914646_17875975530233859_4348651614003350550_n.jpg",
-  "assets/hero/471715139_17875975521233859_576955768373696382_n.jpg",
+  {
+    desktop: "assets/hero/476292691_122161251044345048_3046462485957074307_n.jpg",
+    mobile: "assets/hero/costa-blamca(mobile)png.png",
+  },
 ];
 
 export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
@@ -35,17 +35,28 @@ export function Hero({ onOrderClick, onReserveClick }: HeroProps) {
       {/* Background Carousel */}
       <div className="absolute inset-0">
         {images.map((img, i) => (
-          <div
-            key={i}
-            className="absolute inset-0 bg-cover bg-[position:center_15%] md:bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url(${img})`,
-              opacity: i === index ? 1 : 0,
-              /* FIX 2: Massively reduced the artificial zoom. Reveals ~10% more image! */
-              transform: i === index ? "scale(1)" : "scale(1.03)",
-              transition: "opacity 1.2s ease, transform 6s ease",
-            }}
-          />
+          <div key={i} className="absolute inset-0">
+            {/* Desktop Background */}
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
+              style={{
+                backgroundImage: `url('${img.desktop}')`,
+                opacity: i === index ? 1 : 0,
+                transform: i === index ? "scale(1)" : "scale(1.03)",
+                transition: "opacity 1.2s ease, transform 6s ease",
+              }}
+            />
+            {/* Mobile Background */}
+            <div
+              className="absolute inset-0 bg-cover bg-[position:center_15%] bg-no-repeat block md:hidden"
+              style={{
+                backgroundImage: `url('${img.mobile}')`,
+                opacity: i === index ? 1 : 0,
+                transform: i === index ? "scale(1)" : "scale(1.03)",
+                transition: "opacity 1.2s ease, transform 6s ease",
+              }}
+            />
+          </div>
         ))}
       </div>
 

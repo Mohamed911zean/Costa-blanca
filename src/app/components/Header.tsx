@@ -1,10 +1,7 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Menu, X, FileText } from "lucide-react";
 
-interface HeaderProps {
-  cartItemsCount: number;
-  onCartClick: () => void;
-}
+
 
 const navLinks = [
   { label: "Menu", id: "menu" },
@@ -14,7 +11,7 @@ const navLinks = [
   { label: "Find Us", id: "locations" },
 ];
 
-export function Header({ cartItemsCount, onCartClick }: HeaderProps) {
+export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -131,30 +128,7 @@ export function Header({ cartItemsCount, onCartClick }: HeaderProps) {
               View Menu
             </a>
 
-            {/* Cart */}
-            <button
-              onClick={onCartClick}
-              className="relative p-2.5 rounded-full transition-colors duration-200"
-              id="cart-btn"
-              style={{
-                color: "var(--cb-ivory)",
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid var(--cb-border-subtle)",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(201,169,110,0.12)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
-              aria-label="Open cart"
-            >
-              <ShoppingCart size={18} />
-              {cartItemsCount > 0 && (
-                <span
-                  className="absolute -top-1 -right-1 text-xs text-white rounded-full w-5 h-5 flex items-center justify-center font-medium"
-                  style={{ background: "var(--cb-terracotta)", fontSize: "11px" }}
-                >
-                  {cartItemsCount}
-                </span>
-              )}
-            </button>
+
 
             {/* Reserve CTA */}
             <button
@@ -168,22 +142,7 @@ export function Header({ cartItemsCount, onCartClick }: HeaderProps) {
 
           {/* Mobile Controls */}
           <div className="md:hidden flex items-center gap-3">
-            <button
-              onClick={onCartClick}
-              className="relative p-2"
-              style={{ color: "var(--cb-ivory)" }}
-              aria-label="Open cart"
-            >
-              <ShoppingCart size={20} />
-              {cartItemsCount > 0 && (
-                <span
-                  className="absolute -top-0.5 -right-0.5 text-xs text-white rounded-full w-4 h-4 flex items-center justify-center"
-                  style={{ background: "var(--cb-terracotta)", fontSize: "10px" }}
-                >
-                  {cartItemsCount}
-                </span>
-              )}
-            </button>
+
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               style={{ color: "var(--cb-ivory)" }}

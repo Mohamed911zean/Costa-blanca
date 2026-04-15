@@ -12,9 +12,7 @@ export interface MenuItem {
   badge?: string;
 }
 
-interface MenuSectionProps {
-  onAddToCart: (item: MenuItem) => void;
-}
+interface MenuSectionProps {}
 
 /* ================================================================
    Menu items derived from Costa Blanca menu PDF analysis.
@@ -182,48 +180,46 @@ const menuItems: MenuItem[] = [
 
 const categories = ["All", "Starters", "Salads", "Mains", "Grills", "Pasta", "Desserts", "Drinks"];
 
-function MenuCard({ item, onAddToCart }: { item: MenuItem; onAddToCart: (item: MenuItem) => void }) {
+function MenuCard({ item }: { item: MenuItem }) {
   return (
     <div
-      className="group rounded-2xl overflow-hidden transition-all duration-300"
+      className="group rounded-2xl overflow-hidden transition-all duration-300 flex flex-row md:flex-col h-[140px] md:h-full"
       style={{
-        background: "var(--cb-sea-light)",
-        border: "1px solid var(--cb-border-subtle)",
-        boxShadow: "var(--shadow-card)",
+        background: "rgba(255,255,255,0.02)",
+        border: "1px solid rgba(255,255,255,0.05)",
+        boxShadow: "0 10px 40px -10px rgba(0,0,0,0.3)",
+        backdropFilter: "blur(12px)",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-border)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-sand)";
         (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)";
-        (e.currentTarget as HTMLDivElement).style.boxShadow = "var(--shadow-elevated)";
+        (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.04)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--cb-border-subtle)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.05)";
         (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
-        (e.currentTarget as HTMLDivElement).style.boxShadow = "var(--shadow-card)";
+        (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.02)";
       }}
     >
       {/* Image */}
-      <div className="relative overflow-hidden" style={{ height: "220px" }}>
+      <div className="relative md:h-[200px] w-[35%] md:w-full shrink-0 overflow-hidden">
         <img
           src={item.image}
           alt={item.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           loading="lazy"
         />
-        {/* Dark bottom fade */}
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(13,27,42,0.6) 0%, transparent 60%)" }}
-        />
+        {/* Gradients */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/80 md:bg-gradient-to-t md:from-black/80 md:via-black/20 md:to-transparent opacity-80 md:opacity-60" />
 
         {/* Badge */}
         {item.badge && (
           <span
-            className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium"
+            className="absolute top-2 left-2 md:top-3 md:left-3 px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs font-semibold z-10 uppercase tracking-widest"
             style={{
-              background: item.badge === "Chef's Pick" ? "var(--cb-terracotta)" : "rgba(201,169,110,0.90)",
+              background: item.badge === "Chef's Pick" ? "var(--cb-terracotta)" : "var(--cb-sand)",
               color: item.badge === "Chef's Pick" ? "#fff" : "var(--cb-deep-sea)",
-              backdropFilter: "blur(4px)",
+              boxShadow: "0 2px 10px rgba(0,0,0,0.3)"
             }}
           >
             {item.badge}
@@ -232,72 +228,46 @@ function MenuCard({ item, onAddToCart }: { item: MenuItem; onAddToCart: (item: M
 
         {/* Rating */}
         <div
-          className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full"
+          className="absolute bottom-2 left-2 md:bottom-3 md:left-auto md:right-3 flex items-center gap-1 px-1.5 md:px-2.5 py-0.5 md:py-1 rounded-full z-10"
           style={{
-            background: "rgba(13,27,42,0.85)",
-            backdropFilter: "blur(8px)",
-            border: "1px solid rgba(201,169,110,0.25)",
+            background: "rgba(0,0,0,0.5)",
+            backdropFilter: "blur(6px)",
+            border: "1px solid rgba(255,255,255,0.1)",
           }}
         >
-          <Star size={12} fill="var(--cb-sand)" style={{ color: "var(--cb-sand)" }} />
-          <span style={{ color: "var(--cb-sand)", fontSize: "0.75rem", fontWeight: 600 }}>
+          <Star size={10} className="md:w-3 md:h-3" fill="#FFC864" style={{ color: "#FFC864" }} />
+          <span className="text-[#FFC864] text-[10px] md:text-xs font-bold">
             {item.rating.toFixed(1)}
           </span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-5">
-        <div className="flex justify-between items-start mb-2 gap-2">
+      <div className="p-3 md:p-5 flex flex-col flex-grow relative group-hover:bg-white/[0.01] transition-colors w-[65%] md:w-full">
+        <div className="flex flex-col md:flex-row justify-between md:items-start mb-1 md:mb-3 gap-1 md:gap-2">
           <h3
-            style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: "1.2rem",
-              fontWeight: 600,
-              color: "var(--cb-ivory)",
-              lineHeight: 1.2,
-            }}
+            className="text-sm md:text-[1.2rem] font-semibold text-white leading-tight truncate md:whitespace-normal"
+            style={{ fontFamily: "var(--font-heading)" }}
           >
             {item.name}
           </h3>
           <span
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "1rem",
-              fontWeight: 600,
-              color: "var(--cb-sand)",
-              flexShrink: 0,
-            }}
+            className="text-[12px] md:text-[1rem] font-bold shrink-0 md:mt-0.5"
+            style={{ color: "var(--cb-sand)" }}
           >
             {item.price} EGP
           </span>
         </div>
 
-        <p
-          style={{
-            fontSize: "var(--text-sm)",
-            color: "var(--cb-ivory-dim)",
-            lineHeight: 1.65,
-            marginBottom: "1.25rem",
-          }}
-        >
+        <p className="text-[11px] md:text-sm text-white/50 mb-3 md:mb-5 line-clamp-3 md:line-clamp-4 flex-grow leading-snug">
           {item.description}
         </p>
-
-        <button
-          onClick={() => onAddToCart(item)}
-          className="w-full cb-btn-primary"
-          style={{ padding: "11px 20px", fontSize: "0.85rem" }}
-        >
-          <Plus size={16} />
-          Add to Order
-        </button>
       </div>
     </div>
   );
 }
 
-export function MenuSection({ onAddToCart }: MenuSectionProps) {
+export function MenuSection() {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredItems =
@@ -348,46 +318,39 @@ export function MenuSection({ onAddToCart }: MenuSectionProps) {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className="px-5 py-2.5 rounded-full transition-all duration-200 text-sm font-medium"
-              style={{
-                fontFamily: "var(--font-body)",
-                background: activeCategory === cat ? "var(--cb-sand)" : "rgba(247,243,238,0.06)",
-                color: activeCategory === cat ? "var(--cb-deep-sea)" : "var(--cb-ivory-dim)",
-                border: activeCategory === cat
-                  ? "1px solid var(--cb-sand)"
-                  : "1px solid var(--cb-border-subtle)",
-                fontWeight: activeCategory === cat ? 600 : 400,
-                cursor: "pointer",
-              }}
-              onMouseEnter={(e) => {
-                if (activeCategory !== cat) {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(201,169,110,0.10)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "var(--cb-sand)";
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--cb-border)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (activeCategory !== cat) {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(247,243,238,0.06)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "var(--cb-ivory-dim)";
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--cb-border-subtle)";
-                }
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+        <div 
+          className="flex md:flex-wrap md:justify-center overflow-x-auto gap-2.5 mb-8 md:mb-12 pb-3 snap-x hide-scrollbar"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          <style dangerouslySetInnerHTML={{__html: `
+            .hide-scrollbar::-webkit-scrollbar {
+              display: none;
+            }
+          `}} />
+          <div className="flex gap-2.5 min-w-max px-5 md:px-1">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className="snap-start shrink-0 px-5 py-2 md:px-7 md:py-2.5 rounded-full transition-all duration-300 text-[13px] md:text-sm font-semibold tracking-wide relative overflow-hidden flex items-center justify-center"
+                style={{
+                  background: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.03)",
+                  color: activeCategory === cat ? "var(--cb-deep-sea)" : "rgba(255,255,255,0.6)",
+                  border: "1px solid",
+                  borderColor: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.08)",
+                  boxShadow: activeCategory === cat ? "0 4px 15px rgba(255,200,100,0.2)" : "none",
+                }}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Menu Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
           {filteredItems.map((item) => (
-            <MenuCard key={item.id} item={item} onAddToCart={onAddToCart} />
+            <MenuCard key={item.id} item={item} />
           ))}
         </div>
       </div>
