@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Plus, Star, FileText } from "lucide-react";
+import { Star, FileText } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode, A11y } from "swiper/modules";
+
+// استيراد تنسيقات Swiper الأساسية وتنسيقات الـ FreeMode ضروري جداً
+import "swiper/css";
+import "swiper/css/free-mode";
 
 export interface MenuItem {
   id: string;
@@ -12,12 +18,7 @@ export interface MenuItem {
   badge?: string;
 }
 
-interface MenuSectionProps {}
-
-/* ================================================================
-   Menu items derived from Costa Blanca menu PDF analysis.
-   Categories: Starters, Salads, Mains, Grills, Pasta, Desserts, Drinks
-   ================================================================ */
+// ─── Menu items derived from Costa Blanca menu ──────────────────────
 const menuItems: MenuItem[] = [
   // ─── Starters ───────────────────────────────────────────────────
   {
@@ -183,7 +184,7 @@ const categories = ["All", "Starters", "Salads", "Mains", "Grills", "Pasta", "De
 function MenuCard({ item }: { item: MenuItem }) {
   return (
     <div
-      className="group rounded-2xl overflow-hidden transition-all duration-300 flex flex-row md:flex-col h-[140px] md:h-full"
+      className="group rounded-2xl overflow-hidden transition-all duration-300 flex flex-row md:flex-col h-[140px] md:h-full transform-gpu"
       style={{
         background: "rgba(255,255,255,0.02)",
         border: "1px solid rgba(255,255,255,0.05)",
@@ -317,34 +318,47 @@ export function MenuSection() {
           </div>
         </div>
 
-        {/* Category Tabs */}
-        <div 
-          className="flex md:flex-wrap md:justify-center overflow-x-auto gap-2.5 mb-8 md:mb-12 pb-3 snap-x hide-scrollbar"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          <style dangerouslySetInnerHTML={{__html: `
-            .hide-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-          `}} />
-          <div className="flex gap-2.5 min-w-max px-5 md:px-1">
+        {/* Category Tabs - تم تحديث هذا الجزء بالكامل */}
+        <div className="mb-8 md:mb-12">
+          <Swiper
+            // إضافة الوحدات اللازمة
+            modules={[FreeMode, A11y]}
+            spaceBetween={8}
+            // حاسم للسماح بعرض الشرائح بناءً على عرض المحتوى (whitespace-nowrap)
+            slidesPerView="auto"
+            // تفعيل السحب الحر لحركة ناعمة جداً وبدون قفزات (No snapping)
+            freeMode={true}
+            // تحسين تجربة المستخدم بسحب الماوس على الديسكتوب
+            grabCursor={true}
+            className="w-full"
+            // إضافة padding أفقي داخل الـ Swiper container نفسه ليتماشى مع الـ container الخارجي
+            style={{ paddingLeft: '20px', paddingRight: '20px' }} 
+          >
             {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className="snap-start shrink-0 px-5 py-2 md:px-7 md:py-2.5 rounded-full transition-all duration-300 text-[13px] md:text-sm font-semibold tracking-wide relative overflow-hidden flex items-center justify-center"
-                style={{
-                  background: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.03)",
-                  color: activeCategory === cat ? "var(--cb-deep-sea)" : "rgba(255,255,255,0.6)",
-                  border: "1px solid",
-                  borderColor: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.08)",
-                  boxShadow: activeCategory === cat ? "0 4px 15px rgba(255,200,100,0.2)" : "none",
-                }}
-              >
-                {cat}
-              </button>
+              // إضافة padding عمودي للـ slide حتى لا يتم قص الـ box-shadow الخاص بالأزرار
+              <SwiperSlide key={cat} style={{ width: "auto" }} className="py-2">
+                <button
+                  onClick={() => setActiveCategory(cat)}
+                  // تحسينات الأداء: duration-200 أسرع، transform-gpu لتسريع الأجهزة، will-change لإعلام المتصفح بالتغيير
+                  className={`
+                    px-5 py-2 md:px-7 md:py-2.5 rounded-full 
+                    transition-all duration-200 transform-gpu will-change-transform
+                    text-[13px] md:text-sm font-semibold tracking-wide whitespace-nowrap border
+                    ${activeCategory === cat ? 'will-change-opacity' : ''}
+                  `}
+                  style={{
+                    background: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.03)",
+                    color: activeCategory === cat ? "var(--cb-deep-sea)" : "rgba(255,255,255,0.6)",
+                    borderColor: activeCategory === cat ? "var(--cb-sand)" : "rgba(255,255,255,0.08)",
+                    // تبسيط الـ box-shadow على الموبايل لتحسين الأداء
+                    boxShadow: activeCategory === cat ? "0 2px 10px rgba(255,200,100,0.15)" : "none",
+                  }}
+                >
+                  {cat}
+                </button>
+              </SwiperSlide>
             ))}
-          </div>
+          </Swiper>
         </div>
 
         {/* Menu Grid */}
